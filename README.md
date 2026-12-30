@@ -13,7 +13,7 @@ An independent Python implementation for text-layer PDFs. The data flow is page 
 Python 3.11+，在仓库根目录运行。Use a fresh virtual environment and an unused output path.
 
 ```sh
-python -m pip install ".[test]"
+python -m pip install -e ".[test]"
 pdf-reflow input.pdf output.docx
 python -m pytest -q
 ruff check reflow tests
@@ -24,3 +24,15 @@ ruff check reflow tests
 Each extracted line becomes a paragraph. Existing files are protected by default. Use trusted text PDFs only. Columns, images and table structure are pending.
 
 [开发手册与任务索引](docs/development.md)
+
+## 作业限制 / Job limits
+
+```sh
+pdf-reflow input.pdf output.docx --max-bytes 50000000 --max-pages 200 --max-elements 50000 --timeout 60
+```
+
+以上为默认值，依次限制输入字节数、页数、每页对象数和子进程秒数。默认发布需要文件系统支持硬链接。显式添加 `--overwrite` 才允许原子替换。退出码 0 为成功，1 为转换失败，2 为参数解析错误。
+
+Defaults above limit input bytes, pages, objects per page and worker seconds. Default publication requires hard links. Use `--overwrite` only to replace an existing file. These checks do not impose a hard memory limit.
+
+[测试、故障恢复和维护流程](docs/operations.md)

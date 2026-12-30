@@ -7,3 +7,20 @@ An independent Python implementation for text-layer PDFs. The data flow is page 
 ## 开发约定
 
 仅提交自制或已授权公开的测试材料。缺陷报告请提供脱敏复现步骤、预期结构及实际结果。功能变更附回归测试，记录来源和局限。开发使用 Codex 辅助，合入前需核对测试、依赖和变更范围。
+
+## 快速开始 / Quick start
+
+Python 3.11+，在仓库根目录运行。Use a fresh virtual environment and an unused output path.
+
+```sh
+python -m pip install ".[test]"
+pdf-reflow input.pdf output.docx
+python -m pytest -q
+ruff check reflow tests
+```
+
+当前按行输出段落，保留源页间分页。没有文字层的页面会提示页号。多栏、图片、表格和复杂旋转页面尚未还原。请使用可信 PDF。
+
+Each extracted line becomes a paragraph. Existing files are protected by default. Use trusted text PDFs only. Columns, images and table structure are pending.
+
+[开发手册与任务索引](docs/development.md)
